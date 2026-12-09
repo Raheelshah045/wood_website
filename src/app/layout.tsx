@@ -29,6 +29,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Ahmed Wood Art" }],
   creator: "Ahmed Wood Art",
   publisher: "Ahmed Wood Art",
+  alternates: { canonical: "/" },
   keywords: [
     "custom furniture Karachi",
     "woodwork Karachi",
