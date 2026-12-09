@@ -350,3 +350,80 @@ body {
     animation: none !important;
   }
 }
+
+
+/* HCI refinements for content sections — hero slider styles remain untouched. */
+section:not(.hero) p {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+section:not(.hero) [class*="tracking-[7px]"] {
+  font-size: 0.75rem !important;
+  letter-spacing: 0.14em !important;
+}
+
+section:not(.hero) [class*="text-[0.65rem]"],
+section:not(.hero) [class*="text-[0.7rem]"],
+section:not(.hero) [class*="text-[0.72rem]"] {
+  font-size: 0.78rem !important;
+  line-height: 1.5;
+}
+
+section:not(.hero) .text-xs {
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+section:not(.hero) .max-w-6xl {
+  scroll-margin-top: 6rem;
+}
+
+footer {
+  color: rgba(253, 248, 242, 0.82);
+  line-height: 1.65;
+}
+
+footer [class*="text-brand-white/"] {
+  color: rgba(253, 248, 242, 0.78) !important;
+}
+
+footer [class*="text-[0.68rem]"],
+footer [class*="text-[0.72rem]"] {
+  font-size: 0.78rem !important;
+  letter-spacing: 0.08em !important;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--copper);
+  outline-offset: 4px;
+}
+
+a,
+button,
+input,
+textarea,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 767px) {
+  section:not(.hero) {
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+  }
+
+  section:not(.hero) .grid {
+    row-gap: 1.25rem;
+  }
+
+  section:not(.hero) p {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+}
