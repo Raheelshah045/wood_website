@@ -99,33 +99,6 @@ body {
   z-index: 1;
 }
 
-/* Custom pointer cursor (only on screens with fine pointer) */
-@media (pointer: fine) {
-  #cur {
-    position: fixed;
-    width: 10px;
-    height: 10px;
-    background: var(--copper);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 9999;
-    transform: translate(-50%, -50%);
-    transition: width 0.3s, height 0.3s;
-  }
-  #curR {
-    position: fixed;
-    width: 36px;
-    height: 36px;
-    border: 1.5px solid var(--copper);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 9998;
-    transform: translate(-50%, -50%);
-    opacity: 0.45;
-    transition: width 0.3s, height 0.3s;
-  }
-}
-
 /* Reveal Transitions */
 .rv {
   opacity: 0;
@@ -156,9 +129,6 @@ body {
   .rv {
     opacity: 1 !important;
     transform: none !important;
-  }
-  #cur, #curR {
-    display: none !important;
   }
 }
 
@@ -425,5 +395,66 @@ select {
   section:not(.hero) p {
     font-size: 1rem;
     line-height: 1.7;
+  }
+}
+
+
+/* Clean, modern typography: retain the warm brand palette, remove decorative cursor. */
+:root {
+  --font-heading: var(--font-manrope), Arial, sans-serif;
+}
+
+body {
+  font-family: var(--font-manrope), Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+}
+
+.font-playfair,
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading) !important;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.font-playfair .italic,
+h1 .italic,
+h2 .italic,
+h3 .italic {
+  font-style: normal;
+  font-weight: 500;
+}
+
+.font-bebas {
+  font-family: var(--font-manrope), Arial, sans-serif !important;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+}
+
+nav .font-bebas {
+  font-size: 0.82rem;
+  letter-spacing: 0.035em;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  color: var(--white);
+  background: var(--walnut);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .glow-pulse,
+  .logo-spin,
+  .ring-pulse-1,
+  .ring-pulse-2 {
+    animation: none !important;
   }
 }
