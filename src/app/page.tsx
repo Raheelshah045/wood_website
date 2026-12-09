@@ -431,23 +431,28 @@ export default function Home() {
         </div>
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
           {featuredProjects.map((item) => (
-            <div
+            <Link
               key={item.id}
-              className="relative overflow-hidden group aspect-square bg-brand-deepbrown rv"
+              href="/portfolio"
+              aria-label={`Explore the ${item.title} project in our portfolio`}
+              className="relative overflow-hidden group aspect-square bg-brand-deepbrown rv block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-copper"
             >
               <Image
                 src={item.img}
                 alt={item.title}
                 fill
                 sizes="(max-width: 768px) 100vw, 33vw"
-                className="object-cover group-hover:scale-105 transition-transform duration-750 ease-out"
+                className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                 placeholder="blur"
               />
-              <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-brand-espresso/95 via-brand-espresso/10 to-transparent p-6 opacity-100 transition-opacity duration-300">
+              <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-brand-espresso/95 via-brand-espresso/10 to-transparent p-6 transition-colors duration-300 group-hover:from-brand-espresso/90">
                 <span className="font-bebas text-xs text-brand-copper-lt uppercase tracking-wider mb-1">{item.category}</span>
                 <span className="font-playfair text-lg text-brand-white font-semibold drop-shadow-md">{item.title}</span>
+                <span className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-brand-white/90 opacity-0 translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0">
+                  View project <span aria-hidden="true">→</span>
+                </span>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
 
