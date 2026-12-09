@@ -227,9 +227,9 @@ export default function Home() {
           <div className="inline-block font-bebas tracking-[7px] text-[0.72rem] text-brand-copper-lt border border-brand-copper/35 px-6 py-1.5 mb-7 animate-fade-up">
             Premium Furniture &amp; Woodwork — Karachi
           </div>
-          <h1 className="font-playfair text-5xl md:text-7xl lg:text-8xl font-black leading-none text-brand-white mb-4 animate-fade-up">
+          <h1 className="hero-brand-name text-5xl md:text-7xl lg:text-8xl font-black leading-none text-brand-white mb-4 animate-fade-up">
             Ahmed<br />
-            <span className="italic font-normal text-brand-copper-lt block mt-2">Wood Art</span>
+            <span className="hero-brand-name-accent font-normal text-brand-copper-lt block mt-2">Wood Art</span>
           </h1>
           <p className="font-playfair italic text-xl md:text-2xl text-[#ebdcd0] tracking-wide mb-3 animate-fade-up">
             &ldquo;Rooted in Quality. Built for Life.&rdquo;
