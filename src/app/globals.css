@@ -458,3 +458,16 @@ p {
     animation: none !important;
   }
 }
+
+
+/* Keep the original display typeface exclusively for the hero brand wordmark. */
+.hero-brand-name {
+  font-family: var(--font-hero-display), Georgia, serif !important;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.hero-brand-name-accent {
+  font-style: italic;
+  letter-spacing: -0.02em;
+}
