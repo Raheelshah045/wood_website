@@ -443,9 +443,9 @@ export default function Home() {
                 className="object-cover group-hover:scale-105 transition-transform duration-750 ease-out"
                 placeholder="blur"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-brand-espresso/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex flex-col justify-end p-6">
+              <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-brand-espresso/95 via-brand-espresso/10 to-transparent p-6 opacity-100 transition-opacity duration-300">
                 <span className="font-bebas text-xs text-brand-copper-lt uppercase tracking-wider mb-1">{item.category}</span>
-                <span className="font-playfair text-lg text-brand-bg font-semibold">{item.title}</span>
+                <span className="font-playfair text-lg text-brand-white font-semibold drop-shadow-md">{item.title}</span>
               </div>
             </div>
           ))}
