@@ -248,3 +248,135 @@ body {
 .animate-arrow-bounce {
   animation: arrowBounce 2s ease-in-out infinite;
 }
+
+
+/* HCI refinements — preserve the existing brand palette and hero treatment. */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+}
+
+nav ul a {
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+}
+
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+#about p,
+#services p,
+#contact p {
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+#about .grid > div > div:last-child {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  letter-spacing: 0.08em;
+}
+
+#gallery .gi {
+  isolation: isolate;
+  border: 1px solid rgba(212, 133, 79, 0.24);
+}
+
+#gallery .gi > div:nth-child(2) {
+  opacity: 1;
+}
+
+#gallery .gi > div:nth-child(2) span {
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+#services .group {
+  min-height: 17rem;
+  padding: 2rem;
+  border-color: rgba(181, 98, 42, 0.3);
+}
+
+#services .group p {
+  max-width: 38ch;
+}
+
+#contact label {
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+}
+
+#contact input,
+#contact textarea {
+  min-height: 3rem;
+  font: inherit;
+  line-height: 1.5;
+}
+
+#contact input::placeholder,
+#contact textarea::placeholder {
+  color: #806b5a;
+  opacity: 1;
+}
+
+footer {
+  color: rgba(253, 248, 242, 0.78);
+  line-height: 1.65;
+}
+
+footer [class*="text-brand-white/"] {
+  color: rgba(253, 248, 242, 0.78) !important;
+}
+
+.marquee-track [class*="text-brand-bg/"] {
+  color: rgba(253, 248, 242, 0.86);
+}
+
+a,
+button,
+input,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--copper);
+  outline-offset: 4px;
+}
+
+@media (max-width: 767px) {
+  section:not(#home) {
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+  }
+
+  #about .grid > div > div:last-child {
+    padding: 1rem;
+  }
+
+  #gallery .gi {
+    aspect-ratio: 4 / 3;
+  }
+
+  #services .group {
+    min-height: 0;
+    padding: 1.5rem;
+  }
+
+  #contact .max-w-2xl {
+    padding: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+}
