@@ -39,9 +39,6 @@ export const metadata: Metadata = {
     "interior woodwork",
     "Ahmed Wood Art",
   ],
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     type: "website",
     locale: "en_PK",
