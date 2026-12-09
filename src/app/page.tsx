@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import WardrobeShowcase from "../components/WardrobeShowcase";
 
 // Static imports for asset optimization and layout shift prevention
 import logoImg from "../../public/logo.webp";
@@ -384,25 +385,9 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Rotating Logo on the right */}
+          {/* Interactive floating 3D-style wardrobe showcase */}
           <div className="flex justify-center items-center logo-wrap rv d2">
-            <div className="relative logo-spin w-[300px] h-[300px] md:w-[350px] md:h-[350px]">
-              {/* Outer pulsing rings */}
-              <div className="absolute inset-[-16px] rounded-full border border-brand-copper/30 ring-pulse-1 pointer-events-none" />
-              <div className="absolute inset-[-32px] rounded-full border border-brand-copper/14 ring-pulse-2 pointer-events-none" />
-
-              {/* Logo Frame */}
-              <div className="w-full h-full rounded-full bg-brand-bg border-2.5 border-brand-copper flex items-center justify-center shadow-2xl shadow-brand-walnut/25 relative overflow-hidden">
-                <Image
-                  src={logoImg}
-                  alt="Ahmed Wood Art Logo"
-                  width={310}
-                  height={310}
-                  className="object-cover rounded-full w-[90%] h-[90%]"
-                  placeholder="blur"
-                />
-              </div>
-            </div>
+            <WardrobeShowcase />
           </div>
         </div>
       </section>
