@@ -17,6 +17,7 @@ export default function Home() {
 
   // Nav styling state
   const [isNavSolid, setIsNavSolid] = useState(false);
+  const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
 
   // Form submission state
   const [formInputs, setFormInputs] = useState<FormInputs>({
@@ -74,6 +75,14 @@ export default function Home() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  // Keep the page usable when the mobile navigation drawer is open.
+  useEffect(() => {
+    document.body.style.overflow = isMobileNavOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isMobileNavOpen]);
 
   // Intersection Observer for scroll-reveal animations
   useEffect(() => {
@@ -193,9 +202,10 @@ export default function Home() {
       {/* Navigation */}
       <nav
         id="nav"
+        aria-label="Main navigation"
         className={`fixed top-0 left-0 right-0 z-[600] px-6 py-4 md:px-14 flex items-center justify-between transition-all duration-400 ${
-          isNavSolid
-            ? "bg-brand-bg/88 backdrop-blur-xl border-b border-brand-copper/20 shadow-md"
+          isNavSolid || isMobileNavOpen
+            ? "bg-brand-bg/95 backdrop-blur-xl border-b border-brand-copper/20 shadow-md"
             : "bg-transparent"
         }`}
       >
@@ -265,6 +275,53 @@ export default function Home() {
             </a>
           </li>
         </ul>
+
+        <button
+          type="button"
+          aria-label={isMobileNavOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={isMobileNavOpen}
+          aria-controls="mobile-navigation"
+          onClick={() => setIsMobileNavOpen((open) => !open)}
+          className="md:hidden inline-flex h-11 w-11 flex-col items-center justify-center gap-[5px] border border-brand-copper/35 bg-brand-bg/85 text-brand-espresso transition-colors hover:bg-brand-copper hover:text-brand-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-copper"
+        >
+          <span className={`h-[2px] w-5 bg-current transition-transform ${isMobileNavOpen ? "translate-y-[7px] rotate-45" : ""}`} />
+          <span className={`h-[2px] w-5 bg-current transition-opacity ${isMobileNavOpen ? "opacity-0" : ""}`} />
+          <span className={`h-[2px] w-5 bg-current transition-transform ${isMobileNavOpen ? "-translate-y-[7px] -rotate-45" : ""}`} />
+        </button>
+
+        <div
+          id="mobile-navigation"
+          className={`absolute left-0 right-0 top-full overflow-hidden border-b border-brand-copper/20 bg-brand-bg/98 shadow-xl backdrop-blur-xl transition-all duration-300 md:hidden ${isMobileNavOpen ? "max-h-[80vh] opacity-100" : "pointer-events-none max-h-0 opacity-0"}`}
+          aria-hidden={!isMobileNavOpen}
+        >
+          <div className="flex flex-col gap-1 px-6 py-5">
+            {[
+              { href: "#about", label: "About" },
+              { href: "#gallery", label: "Portfolio" },
+              { href: "#services", label: "Services" },
+              { href: "#contact", label: "Contact" },
+            ].map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setIsMobileNavOpen(false)}
+                tabIndex={isMobileNavOpen ? 0 : -1}
+                className="border-b border-brand-copper/10 px-2 py-4 font-bebas text-lg tracking-[0.12em] text-brand-espresso no-underline transition-colors hover:text-brand-copper focus-visible:outline-2 focus-visible:outline-brand-copper"
+              >
+                {link.label}
+              </a>
+            ))}
+            <a
+              href="https://wa.me/923172568882"
+              target="_blank"
+              rel="noopener noreferrer"
+              tabIndex={isMobileNavOpen ? 0 : -1}
+              className="mt-3 bg-brand-copper px-5 py-3 text-center font-bebas tracking-[0.12em] text-brand-white no-underline transition-colors hover:bg-brand-walnut"
+            >
+              WhatsApp Us
+            </a>
+          </div>
+        </div>
       </nav>
 
       {/* Hero Section */}
@@ -481,8 +538,8 @@ export default function Home() {
                   (e.target as HTMLElement).style.display = "none";
                 }}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-brand-espresso/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-end p-6">
-                <span className="font-playfair text-lg text-brand-bg font-semibold">{item.title}</span>
+              <div className="absolute inset-0 flex items-end bg-gradient-to-t from-brand-espresso/95 via-brand-espresso/10 to-transparent p-6 opacity-100 transition-opacity duration-300">
+                <span className="font-playfair text-lg font-semibold text-brand-white drop-shadow-md">{item.title}</span>
               </div>
               <div className="absolute inset-0 bg-gradient-to-br from-transparent via-white/7 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-600 pointer-events-none" />
             </div>
