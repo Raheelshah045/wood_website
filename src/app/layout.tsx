@@ -1,15 +1,12 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Cormorant_Garamond, Josefin_Sans } from "next/font/google";
+import { Manrope, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import CustomCursor from "@/components/CustomCursor";
 
-const playfairDisplay = Playfair_Display({
-  variable: "--font-playfair",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
-  weight: ["400", "700", "900"],
-  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -20,32 +17,65 @@ const cormorantGaramond = Cormorant_Garamond({
   display: "swap",
 });
 
-const josefinSans = Josefin_Sans({
-  variable: "--font-bebas",
-  subsets: ["latin"],
-  weight: ["300", "400", "600", "700"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
 export const metadata: Metadata = {
-  title: "Ahmed Woodart | Custom Carpentry & Wood Design",
-  description: "Handcrafted kitchens, wardrobes, and bespoke interiors in Karachi. Premium furniture and high-quality woodwork made to last generations.",
-  keywords: [
-    "Ahmed Wood Art",
-    "Bespoke Furniture",
-    "Handcrafted Kitchens",
-    "Wardrobes",
-    "Dressing Tables",
-    "Interior Paneling",
-    "Karachi Furniture",
-    "Premium Woodwork"
-  ],
+  metadataBase: new URL("https://ahmed-woodart.vercel.app"),
+  title: {
+    default: "Ahmed Wood Art | Custom Furniture & Woodwork in Karachi",
+    template: "%s | Ahmed Wood Art",
+  },
+  description:
+    "Explore custom kitchens, wardrobes, dressing tables and bespoke woodwork by Ahmed Wood Art in Karachi. Book a design consultation for your home or office.",
+  applicationName: "Ahmed Wood Art",
   authors: [{ name: "Ahmed Wood Art" }],
+  creator: "Ahmed Wood Art",
+  publisher: "Ahmed Wood Art",
+  keywords: [
+    "custom furniture Karachi",
+    "woodwork Karachi",
+    "custom kitchen cabinets Karachi",
+    "wardrobes Karachi",
+    "bespoke furniture",
+    "dressing tables",
+    "interior woodwork",
+    "Ahmed Wood Art",
+  ],
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: "Ahmed Wood Art – Rooted in Quality. Built for Life.",
-    description: "Handcrafted kitchens, wardrobes, and bespoke interiors in Karachi.",
     type: "website",
+    locale: "en_PK",
+    url: "https://ahmed-woodart.vercel.app",
+    siteName: "Ahmed Wood Art",
+    title: "Ahmed Wood Art | Custom Furniture & Woodwork in Karachi",
+    description:
+      "Handcrafted kitchens, wardrobes and bespoke interiors, designed and built in Karachi.",
+    images: [
+      {
+        url: "/logo.webp",
+        width: 512,
+        height: 512,
+        alt: "Ahmed Wood Art",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Ahmed Wood Art | Custom Furniture & Woodwork in Karachi",
+    description:
+      "Handcrafted kitchens, wardrobes and bespoke interiors in Karachi.",
+    images: ["/logo.webp"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
 };
 
@@ -57,11 +87,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${playfairDisplay.variable} ${cormorantGaramond.variable} ${josefinSans.variable} h-full antialiased`}
+      className={`${manrope.variable} ${cormorantGaramond.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
-        <CustomCursor />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"FurnitureStore","@id":"https://ahmed-woodart.vercel.app/#business","name":"Ahmed Wood Art","url":"https://ahmed-woodart.vercel.app","image":"https://ahmed-woodart.vercel.app/logo.webp","description":"Custom kitchens, wardrobes, dressing tables and bespoke woodwork in Karachi, Pakistan.","telephone":"+923172568882","email":"ahmedwoodart66@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Sector 15, Korangi Industrial Area","addressLocality":"Karachi","addressRegion":"Sindh","addressCountry":"PK"},"areaServed":{"@type":"City","name":"Karachi"},"sameAs":["https://instagram.com/ahmed_woodart"]}) }}
+        />
         <Header />
         <main className="flex-grow flex flex-col">{children}</main>
         <Footer />
